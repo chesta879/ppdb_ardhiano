@@ -1,0 +1,9 @@
+<?php
+require_once __DIR__ . '/config.php';
+$result = $_SESSION['registration_success'] ?? null;
+unset($_SESSION['registration_success']);
+$pageTitle = 'Hasil Pendaftaran — SMK PGRI 2 Ponorogo';
+require __DIR__ . '/partials/header.php';
+?>
+<section class="result-page"><div class="container result-wrap"><div class="result-mark">✓</div><div class="eyebrow justify-content-center"><span class="eyebrow-line"></span> PENDAFTARAN <?= $result ? 'TERSIMPAN' : 'CALON SISWA' ?></div><h1><?= $result ? 'Terima kasih,' : 'Informasi pendaftaran' ?><br><em><?= $result ? e($result['nama_lengkap']) : 'SMK PGRI 2 Ponorogo' ?></em></h1><?php if ($result): ?><p class="result-lead">Data pendaftaranmu berhasil disimpan. Simpan bukti ini dan gunakan nomor pendaftaran untuk memantau status.</p><div class="receipt"><div><span>NOMOR PENDAFTARAN</span><strong><?= e($result['nomor_pendaftaran']) ?></strong></div><div><span>NAMA LENGKAP</span><strong><?= e($result['nama_lengkap']) ?></strong></div><div><span>NISN</span><strong><?= e($result['nisn']) ?></strong></div><div><span>PILIHAN JURUSAN</span><strong><?= e($result['jurusan']) ?></strong></div><div><span>STATUS</span><strong class="status-saved"><?= e($result['status_pendaftaran'] ?? 'Baru') ?></strong></div></div><div class="result-actions"><button class="btn btn-outline-forest" type="button" data-print>🖨 Cetak / Simpan PDF</button><a class="btn btn-forest" href="cek-status.php">Cek status pendaftaran <span>↗</span></a></div><a class="result-home-link" href="index.php">Kembali ke beranda</a><?php else: ?><p class="result-lead">Halaman ini menampilkan konfirmasi setelah pendaftaran berhasil dikirim.</p><a class="btn btn-forest btn-lg" href="daftar.php">Isi formulir pendaftaran <span>↗</span></a><?php endif; ?></div></section>
+<?php require __DIR__ . '/partials/footer.php'; ?>
